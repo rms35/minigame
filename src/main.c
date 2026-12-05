@@ -4,9 +4,6 @@
 
 #include "../includes/minigame.h"
 
-#define WIDTH 1600
-#define HEIGHT 1000
-
 int	main()
 {
 	t_SDLstate	state;

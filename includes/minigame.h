@@ -6,6 +6,9 @@
 # include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 
+#define WIDTH 1600
+#define HEIGHT 1000
+
 typedef struct	s_SDLstate
 {
 	SDL_Window		*window;
