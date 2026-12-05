@@ -1,0 +1,18 @@
+#ifndef MINIGAME_H
+# define MINIGAME_H
+
+// #include <stdlib.h>
+#include <unistd.h>
+# include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+
+typedef struct	s_SDLstate
+{
+	SDL_Window		*window;
+	SDL_Renderer	*renderer;
+	SDL_WindowFlags	flags;
+}	t_SDLstate;
+
+bool	process_events(const SDL_Event *event);
+
+#endif

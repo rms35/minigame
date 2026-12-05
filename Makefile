@@ -2,7 +2,7 @@ NAME=build/minigame
 
 CC	= cc
 CFLAGS = -Wall -Wextra -Werror -Wfloat-equal -Wundef -Wstrict-prototypes \
--Winit-self -Wuninitialized -O0  -g3 -fsanitize=address,leak -MMD
+-Winit-self -Wuninitialized -O0  -g3 -fsanitize=address,leak -MMD -lSDL3 -lSDL3_image
 
 SRC_DIR     = src
 INC_DIR		= includes
@@ -10,7 +10,8 @@ OBJ_DIR		= obj
 BUILD_DIR	= build
 
 INCLUDES	= -I$(INC_DIR)
-SRC_FILES	= main.c
+SRC_FILES	= main.c\
+				events.c
 SRCS		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/src/%.o)
 DEPS        = $(OBJS:.o=.d)
