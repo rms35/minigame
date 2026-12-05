@@ -14,5 +14,7 @@ typedef struct	s_SDLstate
 }	t_SDLstate;
 
 bool	process_events(const SDL_Event *event);
+void clean_state(const t_SDLstate *state);
+bool	initialze_state(t_SDLstate *state);
 
 #endif
