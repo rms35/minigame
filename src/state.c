@@ -10,7 +10,7 @@ void clean_state(const t_SDLstate *state)
 bool	initialze_state(t_SDLstate *state)
 {
 	state->flags = SDL_WINDOW_RESIZABLE;
-	state->window = SDL_CreateWindow("Minigame", WIDTH, HEIGHT, state.flags);
+	state->window = SDL_CreateWindow("Minigame", WIDTH, HEIGHT, state->flags);
 	if (!state->window)
 	{
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "

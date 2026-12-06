@@ -16,8 +16,15 @@ typedef struct	s_SDLstate
 	SDL_WindowFlags	flags;
 }	t_SDLstate;
 
+typedef struct s_assets
+{
+	SDL_Texture		*enemy1;
+}	t_assets;
+
 bool	process_events(const SDL_Event *event);
-void clean_state(const t_SDLstate *state);
+void	clean_state(const t_SDLstate *state);
 bool	initialze_state(t_SDLstate *state);
+bool	initialze_assets(t_assets *assets, const t_SDLstate *state);
+void	destroy_textures(t_assets *assets);
 
 #endif
