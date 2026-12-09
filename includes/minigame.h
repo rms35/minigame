@@ -25,6 +25,7 @@ bool	process_events(const SDL_Event *event);
 void	clean_state(const t_SDLstate *state);
 bool	initialze_state(t_SDLstate *state);
 bool	initialze_assets(t_assets *assets, const t_SDLstate *state);
-void	destroy_textures(t_assets *assets);
+void	destroy_textures(const t_assets *assets);
+bool	render(const t_assets *assets, const t_SDLstate *state);
 
 #endif

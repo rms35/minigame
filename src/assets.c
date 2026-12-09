@@ -4,7 +4,7 @@
 
 #include  "../includes/minigame.h"
 
-void	destroy_textures(t_assets *assets)
+void	destroy_textures(const t_assets *assets)
 {
 	SDL_DestroyTexture(assets->enemy1);
 }

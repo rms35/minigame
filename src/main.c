@@ -28,10 +28,8 @@ int	main()
 			running = process_events(&event);
 			if (!running)
 				break ;
-			SDL_SetRenderDrawColor(state.renderer, 255, 255, 255, 255);
-			SDL_RenderClear(state.renderer);
-			SDL_RenderTexture(state.renderer, assets.enemy1, nullptr, nullptr);
-			SDL_RenderPresent(state.renderer);
+			if (render(&assets, &state))
+				return (1);
 		}
 	}
 	clean_state(&state);
