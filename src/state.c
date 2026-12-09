@@ -1,13 +1,14 @@
+
 #include  "../includes/minigame.h"
 
-void clean_state(const t_SDLstate *state)
+void clean_state(const t_SDL_state *state)
 {
 	SDL_DestroyWindow(state->window);
 	SDL_DestroyRenderer(state->renderer);
 	SDL_Quit();
 }
 
-bool	initialze_state(t_SDLstate *state)
+bool	initialize_state(t_SDL_state *state)
 {
 	state->flags = SDL_WINDOW_RESIZABLE;
 	state->window = SDL_CreateWindow("Minigame", WIDTH, HEIGHT, state->flags);
@@ -28,5 +29,7 @@ bool	initialze_state(t_SDLstate *state)
 		write(2, "Error creating renderer", 23);
 		return (true);
 	}
+	SDL_SetRenderVSync(state->renderer, 1);
+	state->time = SDL_GetTicksNS();
 	return (false);
 }

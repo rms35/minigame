@@ -2,6 +2,8 @@
 // Created by rafael on 12/2/26.
 //
 
+#include <stdio.h>
+
 #include "../includes/minigame.h"
 
 int	main()
@@ -12,24 +14,30 @@ int	main()
 				"initializing SDL·", nullptr);
 		return (1);
 	}
-	t_SDLstate	state;
-	if (initialze_state(&state))
+	t_SDL_state	state;
+	if (initialize_state(&state))
 		return (1);
 	t_assets	assets = {0};
-	if (initialze_assets(&assets, &state))
+	if (initialize_assets(&assets, &state))
 		return (1);
 	bool	running = true;
+	SDL_FRect	src = {.x = 0,.y = 0,.w = 32,.h = 32};
 	while (running)
 	{
+		const uint64_t	now = SDL_GetTicksNS();
+		state.delta_time = now - state.time;
+		state.time = now;
 		SDL_Event event = {0};
 		while (SDL_PollEvent(&event))
 		{
-			SDL_PollEvent(&event);
 			running = process_events(&event);
 			if (!running)
 				break ;
-			if (render(&assets, &state))
-				return (1);
+		}
+		if (render(&assets, &state, &src))
+		{
+			clean_state(&state);
+			return (1);
 		}
 	}
 	clean_state(&state);

@@ -5,16 +5,19 @@
 #include <unistd.h>
 # include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
+#include <time.h>
 
 #define WIDTH 1600
 #define HEIGHT 1000
 
-typedef struct	s_SDLstate
+typedef struct	s_SDL_state
 {
 	SDL_Window		*window;
 	SDL_Renderer	*renderer;
 	SDL_WindowFlags	flags;
-}	t_SDLstate;
+	uint64_t	time;
+	uint64_t	delta_time;
+}	t_SDL_state;
 
 typedef struct s_assets
 {
@@ -22,10 +25,10 @@ typedef struct s_assets
 }	t_assets;
 
 bool	process_events(const SDL_Event *event);
-void	clean_state(const t_SDLstate *state);
-bool	initialze_state(t_SDLstate *state);
-bool	initialze_assets(t_assets *assets, const t_SDLstate *state);
+void	clean_state(const t_SDL_state *state);
+bool	initialize_state(t_SDL_state *state);
+bool	initialize_assets(t_assets *assets, const t_SDL_state *state);
 void	destroy_textures(const t_assets *assets);
-bool	render(const t_assets *assets, const t_SDLstate *state);
+bool	render(const t_assets *assets, t_SDL_state *state, SDL_FRect *src);
 
 #endif

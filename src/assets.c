@@ -9,7 +9,7 @@ void	destroy_textures(const t_assets *assets)
 	SDL_DestroyTexture(assets->enemy1);
 }
 
-bool	initialze_assets(t_assets *assets, const t_SDLstate *state)
+bool	initialize_assets(t_assets *assets, const t_SDL_state *state)
 {
 	assets->enemy1 = IMG_LoadTexture(state->renderer, "assets/enemy/idle.png");
 	if (!assets->enemy1)
@@ -20,5 +20,6 @@ bool	initialze_assets(t_assets *assets, const t_SDLstate *state)
 		write(2, "Error loading enemy1", 20);
 		return (true);
 	}
+	SDL_SetTextureScaleMode(assets->enemy1, SDL_SCALEMODE_PIXELART);
 	return (false);
 }
