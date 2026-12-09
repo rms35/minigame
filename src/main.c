@@ -14,12 +14,19 @@ int	main()
 				"initializing SDL·", nullptr);
 		return (1);
 	}
-	t_SDL_state	state;
+	t_SDL_state	state = {0};
 	if (initialize_state(&state))
+	{
+		clean_state(&state);
 		return (1);
+	}
 	t_assets	assets = {0};
 	if (initialize_assets(&assets, &state))
+	{
+		destroy_textures(&assets);
+		clean_state(&state);
 		return (1);
+	}
 	bool	running = true;
 	SDL_FRect	src = {.x = 0,.y = 0,.w = 32,.h = 32};
 	while (running)
@@ -30,16 +37,17 @@ int	main()
 		SDL_Event event = {0};
 		while (SDL_PollEvent(&event))
 		{
-			running = process_events(&event);
+			running = process_events(&event, &state);
 			if (!running)
 				break ;
 		}
 		if (render(&assets, &state, &src))
 		{
+			destroy_textures(&assets);
 			clean_state(&state);
 			return (1);
 		}
 	}
-	clean_state(&state);
 	destroy_textures(&assets);
+	clean_state(&state);
 }

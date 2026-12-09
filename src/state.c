@@ -16,7 +16,6 @@ bool	initialize_state(t_SDL_state *state)
 	{
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
 				"creating window", nullptr);
-		clean_state(state);
 		write(2, "Error creating window", 21);
 		return (true);
 	}
@@ -25,10 +24,11 @@ bool	initialize_state(t_SDL_state *state)
 	{
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
 				"creating renderer", nullptr);
-		clean_state(state);
 		write(2, "Error creating renderer", 23);
 		return (true);
 	}
+	SDL_SetRenderLogicalPresentation(state->renderer, WIDTH, HEIGHT,
+		SDL_LOGICAL_PRESENTATION_LETTERBOX);
 	SDL_SetRenderVSync(state->renderer, 1);
 	state->time = SDL_GetTicksNS();
 	return (false);

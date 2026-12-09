@@ -16,7 +16,6 @@ bool	initialize_assets(t_assets *assets, const t_SDL_state *state)
 	{
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
 				"loading enemy1", nullptr);
-		clean_state(state);
 		write(2, "Error loading enemy1", 20);
 		return (true);
 	}
