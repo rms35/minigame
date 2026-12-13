@@ -14,7 +14,9 @@ SRC_FILES	= main.c\
 				events.c\
 				state.c\
 				assets.c\
-				render.c
+				render.c\
+				get_map_files.c
+
 SRCS		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/src/%.o)
 DEPS        = $(OBJS:.o=.d)

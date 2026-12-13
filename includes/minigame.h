@@ -7,9 +7,14 @@
 #include <SDL3_image/SDL_image.h>
 #include <time.h>
 #include <string.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <stdlib.h>
 
 #define WIDTH 1600
 #define HEIGHT 1000
+#define MAPS_PATH "maps/"
 
 typedef struct	s_SDL_state
 {
@@ -29,6 +34,9 @@ typedef struct s_assets
 }	t_assets;
 
 void	show_error(const char *message, size_t len);
+
+void	free_map_files(char **map_files);
+char	**get_map_files();
 
 bool	process_events(const SDL_Event *event, t_SDL_state *state);
 void	clean_state(const t_SDL_state *state);
