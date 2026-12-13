@@ -14,22 +14,18 @@ bool	initialize_state(t_SDL_state *state)
 	state->window = SDL_CreateWindow("Minigame", WIDTH, HEIGHT, state->flags);
 	if (!state->window)
 	{
-		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
-				"creating window", nullptr);
-		write(2, "Error creating window", 21);
-		return (true);
+		show_error("Error creating window\n", strlen("Error creating window\n"));
+		return (false);
 	}
 	state->renderer = SDL_CreateRenderer(state->window, nullptr);
 	if (!state->renderer)
 	{
-		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
-				"creating renderer", nullptr);
-		write(2, "Error creating renderer", 23);
-		return (true);
+		show_error("Error creating renderer\n", strlen("Error  creating renderer\n"));
+		return (false);
 	}
 	SDL_SetRenderLogicalPresentation(state->renderer, WIDTH, HEIGHT,
 		SDL_LOGICAL_PRESENTATION_LETTERBOX);
 	SDL_SetRenderVSync(state->renderer, 1);
 	state->time = SDL_GetTicksNS();
-	return (false);
+	return (true);
 }

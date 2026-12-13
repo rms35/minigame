@@ -14,11 +14,9 @@ bool	initialize_assets(t_assets *assets, const t_SDL_state *state)
 	assets->enemy1 = IMG_LoadTexture(state->renderer, "assets/enemy/idle.png");
 	if (!assets->enemy1)
 	{
-		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error "
-				"loading enemy1", nullptr);
-		write(2, "Error loading enemy1", 20);
-		return (true);
+		show_error("Error loading enemy1\n", strlen("Error loading enemy1\n"));
+		return (false);
 	}
 	SDL_SetTextureScaleMode(assets->enemy1, SDL_SCALEMODE_PIXELART);
-	return (false);
+	return (true);
 }

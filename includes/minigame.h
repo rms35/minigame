@@ -6,6 +6,7 @@
 # include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include <time.h>
+#include <string.h>
 
 #define WIDTH 1600
 #define HEIGHT 1000
@@ -25,6 +26,8 @@ typedef struct s_assets
 {
 	SDL_Texture		*enemy1;
 }	t_assets;
+
+void	show_error(const char *message, size_t len);
 
 bool	process_events(const SDL_Event *event, t_SDL_state *state);
 void	clean_state(const t_SDL_state *state);
