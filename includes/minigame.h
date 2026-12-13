@@ -13,6 +13,7 @@
 
 typedef struct	s_SDL_state
 {
+	const char			*base_dir;
 	SDL_Window		*window;
 	int			window_width;
 	int			window_height;

@@ -1,4 +1,6 @@
 
+#include <stdio.h>
+
 #include  "../includes/minigame.h"
 
 void clean_state(const t_SDL_state *state)
@@ -27,5 +29,17 @@ bool	initialize_state(t_SDL_state *state)
 		SDL_LOGICAL_PRESENTATION_LETTERBOX);
 	SDL_SetRenderVSync(state->renderer, 1);
 	state->time = SDL_GetTicksNS();
+	state->base_dir = SDL_GetBasePath();
+	if (!state->base_dir)
+	{
+		show_error("Error creating directory\n", strlen("Error creating directory\n"));
+		return (false);
+	}
+	if (chdir(state->base_dir) != 0 || chdir("..") != 0)
+	{
+		show_error("Error setting working directory\n",
+				strlen("Error setting working directory\n"));
+		return (false);
+	}
 	return (true);
 }
