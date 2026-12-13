@@ -8,19 +8,19 @@
 
 void	destroy_textures(const t_assets *assets)
 {
-	SDL_DestroyTexture(assets->enemy1);
+	SDL_DestroyTexture(assets->player_idle);
 }
 
 bool	initialize_assets(t_assets *assets, const t_SDL_state *state)
 {
-	assets->enemy1 = IMG_LoadTexture(state->renderer, "assets/enemy/idle.png");
-	if (!assets->enemy1)
+	assets->player_idle = IMG_LoadTexture(state->renderer, "assets/enemy/idle.png");
+	if (!assets->player_idle)
 	{
 		char buffer[1024] = {0};
 		printf("%s\n", getcwd(buffer, 1024));
-		show_error("Error loading enemy1\n", strlen("Error loading enemy1\n"));
+		show_error("Error loading player\n", strlen("Error loading player\n"));
 		return (false);
 	}
-	SDL_SetTextureScaleMode(assets->enemy1, SDL_SCALEMODE_PIXELART);
+	SDL_SetTextureScaleMode(assets->player_idle, SDL_SCALEMODE_PIXELART);
 	return (true);
 }

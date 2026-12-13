@@ -10,7 +10,7 @@ static bool	render_enemy(const t_assets *assets, const t_SDL_state *state,
 	const SDL_FRect	dst = {.x = WIDTH / 2 - 16,.y = HEIGHT / 2 - 16,.w = 32,.h =
 		32};
 
-	if (!SDL_RenderTexture(state->renderer, assets->enemy1, src, &dst))
+	if (!SDL_RenderTexture(state->renderer, assets->player_idle, src, &dst))
 		return (true);
 	const uint64_t	now = SDL_GetTicksNS();
 	if (accumulator == 0 || now - accumulator > 120000000)

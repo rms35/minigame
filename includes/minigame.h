@@ -25,7 +25,7 @@ typedef struct	s_SDL_state
 
 typedef struct s_assets
 {
-	SDL_Texture		*enemy1;
+	SDL_Texture		*player_idle;
 }	t_assets;
 
 void	show_error(const char *message, size_t len);
