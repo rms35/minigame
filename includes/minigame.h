@@ -43,6 +43,8 @@ typedef struct	s_SDL_state
 	SDL_WindowFlags	flags;
 	uint64_t		time;
 	uint64_t		delta_time;
+	t_map			*maps;
+	t_map			*current_map;
 }	t_SDL_state;
 
 typedef struct s_assets
@@ -55,6 +57,8 @@ void	show_error(const char *message, size_t len);
 void	free_map_files(char **map_files);
 char	**get_map_files();
 bool	is_valid_map(t_map *map);
+t_map	*get_maps();
+void	free_maps(t_map **maps, const int maps_num);
 
 bool	process_events(const SDL_Event *event, t_SDL_state *state);
 void	clean_state(const t_SDL_state *state);

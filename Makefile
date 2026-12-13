@@ -15,6 +15,7 @@ SRC_FILES	= main.c\
 				state.c\
 				assets.c\
 				render.c\
+				load_maps.c\
 				validate_maps.c\
 				get_map_files.c
 

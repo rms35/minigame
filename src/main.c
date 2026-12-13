@@ -32,6 +32,16 @@ int	main()
 		clean_state(&state);
 		return (1);
 	}
+	t_map	*maps = get_maps();
+	if (!maps)
+	{
+		destroy_textures(&assets);
+		clean_state(&state);
+		return (1);
+	}
+
+	state.maps = maps;
+	state.current_map = maps;
 	bool	running = true;
 	SDL_FRect	src = {.x = 0,.y = 0,.w = 32,.h = 32};
 	while (running)
@@ -55,4 +65,5 @@ int	main()
 	}
 	destroy_textures(&assets);
 	clean_state(&state);
+	free_maps(&maps, maps->n_maps);
 }
