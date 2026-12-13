@@ -29,6 +29,9 @@ bool	initialize_state(t_SDL_state *state)
 		SDL_LOGICAL_PRESENTATION_LETTERBOX);
 	SDL_SetRenderVSync(state->renderer, 1);
 	state->time = SDL_GetTicksNS();
+	state->window_width = WIDTH;
+	state->window_height = HEIGHT;
+	state->KB_state = SDL_GetKeyboardState(nullptr);
 	state->base_dir = SDL_GetBasePath();
 	if (!state->base_dir)
 	{

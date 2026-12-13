@@ -12,9 +12,18 @@
 #include <fcntl.h>
 #include <stdlib.h>
 
-#define WIDTH 1600
-#define HEIGHT 1000
+#define WIDTH 1600.0
+#define HEIGHT 1000.0
+#define PLAYER_SPEED 1000.0
+#define PLAYER_SIZE 64
 #define MAPS_PATH "maps/"
+
+typedef struct	s_player
+{
+	float			x;
+	float			y;
+	SDL_FlipMode	flip;
+}	t_player;
 
 typedef struct s_map
 {
@@ -37,17 +46,19 @@ typedef struct	s_SDL_state
 {
 	const char			*base_dir;
 	SDL_Window		*window;
-	int			window_width;
-	int			window_height;
+	int32_t			window_width;
+	int32_t			window_height;
 	SDL_Renderer	*renderer;
 	SDL_WindowFlags	flags;
+	const bool		*KB_state;
 	uint64_t		time;
-	uint64_t		delta_time;
+	double			delta_time;
+	t_player		*player;
 	t_map			*maps;
 	t_map			*current_map;
 }	t_SDL_state;
 
-typedef struct s_assets
+typedef struct	s_assets
 {
 	SDL_Texture		*player_idle;
 }	t_assets;
@@ -60,7 +71,9 @@ bool	is_valid_map(t_map *map);
 t_map	*get_maps();
 void	free_maps(t_map **maps, const int maps_num);
 
-bool	process_events(const SDL_Event *event, t_SDL_state *state);
+bool	process_events(const SDL_Event *event);
+void	update_player(const t_SDL_state *state);
+
 void	clean_state(const t_SDL_state *state);
 bool	initialize_state(t_SDL_state *state);
 bool	initialize_assets(t_assets *assets, const t_SDL_state *state);

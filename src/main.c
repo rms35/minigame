@@ -44,18 +44,23 @@ int	main()
 	state.current_map = maps;
 	bool	running = true;
 	SDL_FRect	src = {.x = 0,.y = 0,.w = 32,.h = 32};
+	t_player	player = {.x = (float)maps->player_x, .y = (float)maps->player_y};
+	state.player = &player;
+
 	while (running)
 	{
 		const uint64_t	now = SDL_GetTicksNS();
-		state.delta_time = now - state.time;
+		state.delta_time = (double)(now - state.time) / 1000000000.0;
 		state.time = now;
+		SDL_PumpEvents();
 		SDL_Event event = {0};
 		while (SDL_PollEvent(&event))
 		{
-			running = process_events(&event, &state);
+			running = process_events(&event);
 			if (!running)
 				break ;
 		}
+		update_player(&state);
 		if (render(&assets, &state, &src))
 		{
 			destroy_textures(&assets);
