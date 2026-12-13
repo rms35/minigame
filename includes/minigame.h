@@ -16,6 +16,23 @@
 #define HEIGHT 1000
 #define MAPS_PATH "maps/"
 
+typedef struct s_map
+{
+	char			*map;
+	int				width;
+	int				height;
+	int				player_x;
+	int				player_y;
+	int				n_maps;
+}	t_map;
+
+typedef struct s_node
+{
+	int				pos;
+	struct s_node	*next;
+	bool			visited;
+}	t_node;
+
 typedef struct	s_SDL_state
 {
 	const char			*base_dir;
@@ -37,6 +54,7 @@ void	show_error(const char *message, size_t len);
 
 void	free_map_files(char **map_files);
 char	**get_map_files();
+bool	is_valid_map(t_map *map);
 
 bool	process_events(const SDL_Event *event, t_SDL_state *state);
 void	clean_state(const t_SDL_state *state);

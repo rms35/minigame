@@ -15,6 +15,7 @@ SRC_FILES	= main.c\
 				state.c\
 				assets.c\
 				render.c\
+				validate_maps.c\
 				get_map_files.c
 
 SRCS		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))
